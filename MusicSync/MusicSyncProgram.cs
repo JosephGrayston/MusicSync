@@ -11,7 +11,7 @@ using Spectre.Console;
 var applicationPaths = ApplicationPaths.ForCurrentUser();
 applicationPaths.EnsureDirectoriesCreated();
 
-var host = MusicSyncHost.Build();
+var host = MusicSyncHost.Build(args, applicationPaths);
 
 var logger = host.Services.GetRequiredService<ILogger<Program>>();
 var console = host.Services.GetRequiredService<IAnsiConsole>();
