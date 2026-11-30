@@ -21,12 +21,8 @@ jobs:
       run: dotnet restore
     - name: Build
       run: dotnet build --no-restore -c Release
-    - name: Unit Tests
-      run: dotnet test --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage"
-      working-directory: ./MusicSync.UnitTests
-    - name: Integration Tests
-      run: dotnet test --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage"
-      working-directory: ./MusicSync.IntegrationTests
+    - name: Test
+      run: dotnet test --no-build --configuration Release --verbosity normal
     - name: ReportGenerator
       uses: danielpalme/ReportGenerator-GitHub-Action@5.6.1
       with:

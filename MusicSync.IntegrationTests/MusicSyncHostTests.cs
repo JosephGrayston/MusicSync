@@ -30,6 +30,6 @@ public class MusicSyncHostTests
     [TestCleanup]
     public void Cleanup()
     {
-        Directory.Delete(TempFolder);
+        Directory.Delete(TempFolder, recursive: true);
     }
 }
