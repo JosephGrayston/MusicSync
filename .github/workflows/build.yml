@@ -30,5 +30,6 @@ jobs:
     - name: ReportGenerator
       uses: danielpalme/ReportGenerator-GitHub-Action@5.6.1
       with:
-        reports: cobertura.xml
+        reports: '**/coverage.cobertura.xml'
         targetdir: coveragereport
+        reporttypes: 'Html;Cobertura'
