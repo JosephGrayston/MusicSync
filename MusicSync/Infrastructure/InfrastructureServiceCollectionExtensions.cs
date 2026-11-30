@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MusicSync.Infrastructure.Persistence;
+using MusicSync.Infrastructure.Shell;
 using MusicSync.Infrastructure.Terminal;
 using Serilog;
 using Spectre.Console;
@@ -16,6 +17,7 @@ public static class InfrastructureServiceCollectionExtensions
     {
         services.AddSingleton<ConsoleBanner>();
         services.AddSingleton<DateTimeFormatter>();
+        services.AddSingleton<IUriOpener, ProcessUriOpener>();
 
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton(AnsiConsole.Console);
