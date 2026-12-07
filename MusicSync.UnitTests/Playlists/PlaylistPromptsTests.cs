@@ -12,7 +12,7 @@ public sealed class PlaylistPromptsTests
 {
     private static readonly DateTimeOffset _now = new(2026, 11, 23, 9, 30, 0, TimeSpan.Zero);
 
-    public TestContext? TestContext { get; set; }
+    public TestContext TestContext { get; set; }
 
     [TestMethod]
     public async Task AskForPlaylistActionAsyncFirstOptionIsSelectExistingPlaylist()

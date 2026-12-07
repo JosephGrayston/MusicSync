@@ -1,4 +1,5 @@
-﻿using MusicSync.Infrastructure.Shell;
+﻿using Microsoft.Extensions.Options;
+using MusicSync.Infrastructure.Shell;
 using MusicSync.Spotify;
 using NSubstitute;
 using Shouldly;
@@ -12,9 +13,9 @@ public sealed class SpotifyLauncherTests
     public void OpenSpotifyAppReturnsOpenedAppResult()
     {
         var uriOpener = Substitute.For<IUriOpener>();
-        uriOpener.TryOpen("spotify:").Returns(true);
+        uriOpener.TryOpen(new Uri("spotify:")).Returns(true);
 
-        var launcher = new SpotifyLauncher(uriOpener);
+        var launcher = CreateSpotifyLauncher(uriOpener);
 
         var result = launcher.Open();
 
@@ -26,10 +27,10 @@ public sealed class SpotifyLauncherTests
     {
         var uriOpener = Substitute.For<IUriOpener>();
 
-        uriOpener.TryOpen("spotify:").Returns(false);
-        uriOpener.TryOpen("https://open.spotify.com/").Returns(true);
+        uriOpener.TryOpen(new Uri("spotify:")).Returns(false);
+        uriOpener.TryOpen(new Uri("https://open.spotify.com/")).Returns(true);
 
-        var launcher = new SpotifyLauncher(uriOpener);
+        var launcher = CreateSpotifyLauncher(uriOpener);
 
         var result = launcher.Open();
 
@@ -41,13 +42,22 @@ public sealed class SpotifyLauncherTests
     {
         var uriOpener = Substitute.For<IUriOpener>();
 
-        uriOpener.TryOpen("spotify:").Returns(false);
-        uriOpener.TryOpen("https://open.spotify.com/").Returns(false);
+        uriOpener.TryOpen(new Uri("spotify:")).Returns(false);
+        uriOpener.TryOpen(new Uri("https://open.spotify.com/")).Returns(false);
 
-        var launcher = new SpotifyLauncher(uriOpener);
+        var launcher = CreateSpotifyLauncher(uriOpener);
 
         var result = launcher.Open();
 
         result.ShouldBe(SpotifyLaunchResult.Failed);
+    }
+
+    private static SpotifyLauncher CreateSpotifyLauncher(IUriOpener opener)
+    {
+        return new(opener, Options.Create(new SpotifyOptions
+        {
+            AppUri = "spotify:",
+            WebUri = "https://open.spotify.com/"
+        }));
     }
 }

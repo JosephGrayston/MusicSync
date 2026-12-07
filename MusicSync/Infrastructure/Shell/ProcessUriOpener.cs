@@ -5,14 +5,14 @@ namespace MusicSync.Infrastructure.Shell;
 
 public sealed partial class ProcessUriOpener(ILogger<ProcessUriOpener> logger) : IUriOpener
 {
-    private static readonly string[] AllowedSchemes = ["spotify", "https"];
+    private static readonly string[] _allowedSchemes = ["spotify", "https"];
 
 
     // This method will only support Windows, as it uses Process.Start with UseShellExecute = true to open the URI in the default application
     // To be fair while .NET is cross-platform, I have no intention of supporting other platforms, as this is a Windows-only application - see Readme for more information.
     public bool TryOpen(Uri target)
     {
-        if (!AllowedSchemes.Contains(target.Scheme))
+        if (!_allowedSchemes.Contains(target.Scheme))
         {
             return false;
         }
