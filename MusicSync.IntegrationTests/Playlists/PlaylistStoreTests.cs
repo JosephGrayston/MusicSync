@@ -11,7 +11,7 @@ public sealed class PlaylistStoreTests
 {
     private static readonly DateTimeOffset _now = new(2026, 11, 23, 9, 30, 0, TimeSpan.Zero);
 
-    public TestContext TestContext { get; set; }
+    public required TestContext TestContext { get; set; }
 
 
     [TestMethod]
