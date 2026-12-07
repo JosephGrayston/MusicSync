@@ -5,6 +5,8 @@ namespace MusicSync.Infrastructure.Shell;
 
 public sealed partial class ProcessUriOpener(ILogger<ProcessUriOpener> logger) : IUriOpener
 {
+    // This method will only support Windows, as it uses Process.Start with UseShellExecute = true to open the URI in the default application
+    // To be fair while .NET is cross-platform, I have no intention of supporting other platforms, as this is a Windows-only application - see Readme for more information.
     public bool TryOpen(string target)
     {
         try

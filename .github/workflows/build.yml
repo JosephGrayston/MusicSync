@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions: 
+  contents: read
+
 jobs:
   build:
 
@@ -19,12 +22,14 @@ jobs:
         dotnet-version: 10.0.x
     - name: Restore dependencies
       run: dotnet restore
+    - name: Format check
+      run: dotnet format --verify-no-changes --no-restore
     - name: Build
       run: dotnet build --no-restore -c Release
     - name: Test
       run: dotnet test --no-build --configuration Release --verbosity normal
     - name: ReportGenerator
-      uses: danielpalme/ReportGenerator-GitHub-Action@5.6.1
+      uses: danielpalme/ReportGenerator-GitHub-Action@fd404d06b34ea07a99ad9bf691bfc0b2cb9fcdb4 #5.6.3
       with:
         reports: '**/coverage.cobertura.xml'
         targetdir: coveragereport

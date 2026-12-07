@@ -22,7 +22,7 @@ public sealed class SpotifyLauncherTests
     }
 
     [TestMethod]
-    public void OpenSpotifyWebpReturnsOpenedWebResult()
+    public void OpenSpotifyWebReturnsOpenedWebResult()
     {
         var uriOpener = Substitute.For<IUriOpener>();
 

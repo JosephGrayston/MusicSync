@@ -3,6 +3,7 @@ using MusicSync.Infrastructure.Terminal;
 using MusicSync.Playlists;
 using Shouldly;
 using Spectre.Console.Testing;
+using System.Globalization;
 
 namespace MusicSync.UnitTests.Playlists;
 
@@ -45,17 +46,16 @@ public sealed class PlaylistPromptsTests
 
         var playlists = new[]
         {
-            new Playlist { Id = 1, Name = "Chill", CreatedAt = DateTimeOffset.UnixEpoch },
-            new Playlist { Id = 2, Name = "Rock [Live]", CreatedAt = DateTimeOffset.UnixEpoch }
+            new Playlist { Id = 1, Name = "Rock [Live]", CreatedAt = DateTimeOffset.UnixEpoch },
+            new Playlist { Id = 2, Name = "Chill", CreatedAt = DateTimeOffset.UnixEpoch }
         };
 
-        console.Input.PushKey(ConsoleKey.DownArrow);
         console.Input.PushKey(ConsoleKey.DownArrow);
         console.Input.PushKey(ConsoleKey.Enter);
 
         var chosen = await prompts.ChoosePlaylistAsync(playlists, TestContext.CancellationToken);
 
-        chosen.Id.ShouldBe(2);
+        chosen.Id.ShouldBe(1);
         console.Output.ShouldContain("Rock [Live]");
     }
 
@@ -68,7 +68,7 @@ public sealed class PlaylistPromptsTests
         {
             new Playlist { Id = 1, Name = "Chill", CreatedAt = DateTimeOffset.UnixEpoch },
             new Playlist { Id = 2, Name = "Rock [Live]", CreatedAt = DateTimeOffset.UnixEpoch },
-            new Playlist { Id = 2, Name = "Jazz", CreatedAt = DateTimeOffset.UnixEpoch }
+            new Playlist { Id = 3, Name = "Jazz", CreatedAt = DateTimeOffset.UnixEpoch }
         };
 
         console.Input.PushTextWithEnter("Rock");
@@ -78,13 +78,9 @@ public sealed class PlaylistPromptsTests
     }
 
     [TestMethod]
-    public async Task ChoosePlaylistAsyncDisplaysPlayistsNameAndCreatedAt()
+    public async Task ChoosePlaylistAsyncDisplaysPlaylistsNameAndCreatedAt()
     {
-        var formatter = new DateTimeFormatter(new FakeTimeProvider());
-        var console = new TestConsole();
-        console.Profile.Capabilities.Interactive = true;
-
-        var prompts = new PlaylistPrompts(console, formatter);
+        var (prompts, console) = Create();
 
         var playlist = new Playlist { Id = 2, Name = "Rock [Live]", CreatedAt = _now };
 
@@ -92,7 +88,7 @@ public sealed class PlaylistPromptsTests
 
         await prompts.ChoosePlaylistAsync([playlist], TestContext.CancellationToken);
 
-        console.Output.ShouldContain($"Rock [Live] (Created: {formatter.ToDisplay(_now)})");
+        console.Output.ShouldContain($"Rock [Live] (Created: {_now.ToString("g", CultureInfo.CurrentCulture)})");
     }
 
     [TestMethod]

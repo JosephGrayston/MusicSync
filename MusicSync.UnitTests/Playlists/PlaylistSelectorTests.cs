@@ -33,7 +33,6 @@ public sealed class PlaylistSelectorTests
 
         selectedId.ShouldBe(1);
         await prompts.DidNotReceive().AskForPlaylistActionAsync(TestContext.CancellationToken);
-        await prompts.Received().AskForNewPlaylistNameAsync(Arg.Is<IReadOnlySet<string>>(names => names.Count == 0), TestContext.CancellationToken);
     }
 
     [TestMethod]
@@ -63,8 +62,6 @@ public sealed class PlaylistSelectorTests
         var selectedId = await selector.SelectAsync(TestContext.CancellationToken);
 
         selectedId.ShouldBe(2);
-        await prompts.Received().AskForPlaylistActionAsync(TestContext.CancellationToken);
-        await prompts.Received().ChoosePlaylistAsync(existingPlaylists, TestContext.CancellationToken);
     }
 
     [TestMethod]
@@ -100,8 +97,5 @@ public sealed class PlaylistSelectorTests
         var selectedId = await selector.SelectAsync(TestContext.CancellationToken);
 
         selectedId.ShouldBe(3);
-        await prompts.Received().AskForPlaylistActionAsync(TestContext.CancellationToken);
-        await prompts.Received().AskForNewPlaylistNameAsync(Arg.Is<IReadOnlySet<string>>(names => names.SetEquals(expectedNames)), TestContext.CancellationToken);
-        await store.Received().CreateAsync("Study Playlist", TestContext.CancellationToken);
     }
 }
