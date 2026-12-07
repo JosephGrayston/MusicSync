@@ -11,7 +11,7 @@ public sealed class PlaylistStoreTests
 {
     private static readonly DateTimeOffset _now = new(2026, 11, 23, 9, 30, 0, TimeSpan.Zero);
 
-    public TestContext TestContext { get; set; }
+    public TestContext? TestContext { get; set; }
 
 
     [TestMethod]
@@ -29,7 +29,7 @@ public sealed class PlaylistStoreTests
 
         await using var readContext = database.CreateContext();
         var saved = await readContext.Set<Playlist>().SingleAsync(cancellationToken);
- 
+
         saved.Name.ShouldBe("Hip Hop");
         saved.CreatedAt.ShouldBe(_now);
     }
@@ -58,7 +58,7 @@ public sealed class PlaylistStoreTests
         await using var database = await TestDatabase.CreateAsync(cancellationToken);
         var time = new FakeTimeProvider(_now);
 
-        foreach (var name in new[] {"Rock", "drum & bass", "Jazz", "pop"})
+        foreach (var name in new[] { "Rock", "drum & bass", "Jazz", "pop" })
         {
             await using var context = database.CreateContext();
             await new PlaylistStore(context, time).CreateAsync(name, cancellationToken);
@@ -68,8 +68,8 @@ public sealed class PlaylistStoreTests
 
         var playlists = await new PlaylistStore(readContext, time).GetAllAsync(cancellationToken);
 
-        playlists.Select(p => p.Name).ShouldBe(["drum & bass", "Jazz", "pop", "Rock" ]);
+        playlists.Select(p => p.Name).ShouldBe(["drum & bass", "Jazz", "pop", "Rock"]);
     }
 
-    
+
 }

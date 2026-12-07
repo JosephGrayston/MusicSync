@@ -51,4 +51,3 @@ public sealed class SpotifyLauncherTests
         result.ShouldBe(SpotifyLaunchResult.Failed);
     }
 }
-

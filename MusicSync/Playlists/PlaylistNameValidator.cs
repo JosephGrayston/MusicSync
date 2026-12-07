@@ -18,8 +18,8 @@ public static class PlaylistNameValidator
     }
 }
 
-public enum PlaylistNameValidationResult 
-{ 
+public enum PlaylistNameValidationResult
+{
     Valid,
     TooLong,
     AlreadyExists,

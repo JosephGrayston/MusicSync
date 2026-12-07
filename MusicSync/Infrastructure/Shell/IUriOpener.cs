@@ -2,5 +2,5 @@
 
 public interface IUriOpener
 {
-    bool TryOpen(string target);
+    bool TryOpen(Uri target);
 }

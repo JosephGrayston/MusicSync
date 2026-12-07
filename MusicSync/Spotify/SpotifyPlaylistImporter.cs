@@ -16,7 +16,7 @@ public sealed class SpotifyPlaylistImporter(IAnsiConsole console, ISpotifyLaunch
 
         console.WriteLine("\nPlease login to your Spotify account and copy the playlist tracks to clipboard.");
 
-        
-    // Read clipboard, parse data and persist to database
+
+        // Read clipboard, parse data and persist to database
     }
 }

@@ -14,7 +14,7 @@ public sealed class DateTimeFormatterTests
     public void SetCulture()
     {
         _originalCulture = CultureInfo.CurrentCulture;
-        CultureInfo.CurrentCulture = new CultureInfo("en-GB"); 
+        CultureInfo.CurrentCulture = new CultureInfo("en-GB");
     }
 
     [TestCleanup]

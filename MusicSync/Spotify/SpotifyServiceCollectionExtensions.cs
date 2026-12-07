@@ -9,6 +9,10 @@ public static class SpotifyServiceCollectionExtensions
         services.AddScoped<SpotifyPlaylistImporter>();
         services.AddScoped<ISpotifyLauncher, SpotifyLauncher>();
 
+        services.AddOptions<SpotifyOptions>()
+            .BindConfiguration(SpotifyOptions.SectionName)
+            .ValidateDataAnnotations();
+
         return services;
     }
 }

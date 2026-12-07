@@ -11,7 +11,7 @@ using Spectre.Console;
 var applicationPaths = ApplicationPaths.ForCurrentUser();
 applicationPaths.EnsureDirectoriesCreated();
 
-var host = MusicSyncHost.Build(args, applicationPaths);
+using var host = MusicSyncHost.Build(args, applicationPaths);
 
 var logger = host.Services.GetRequiredService<ILogger<Program>>();
 var console = host.Services.GetRequiredService<IAnsiConsole>();
@@ -33,7 +33,7 @@ try
 
     var app = scope.ServiceProvider.GetRequiredService<Application>();
     await app.RunAsync(cts.Token);
-    
+
     return ExitCodes.Success;
 }
 catch (OperationCanceledException) when (cts.IsCancellationRequested)

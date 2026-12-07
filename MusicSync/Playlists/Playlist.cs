@@ -6,5 +6,5 @@ public class Playlist
 
     public required string Name { get; init; }
 
-    public required DateTimeOffset CreatedAt { get; init; } 
+    public required DateTimeOffset CreatedAt { get; init; }
 }

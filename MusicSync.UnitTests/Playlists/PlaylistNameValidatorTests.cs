@@ -13,7 +13,7 @@ public sealed class PlaylistNameValidatorTests
     public void ValidateEmptyNullOrWhitespaceNameReturnsValidationResultOfEmpty(string name)
     {
         var result = PlaylistNameValidator.Validate(name, new HashSet<string>());
-        
+
         result.ShouldBe(PlaylistNameValidationResult.Empty);
     }
 
